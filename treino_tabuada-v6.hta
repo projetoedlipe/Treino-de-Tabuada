@@ -1,0 +1,920 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Treino de Tabuada</title>
+<HTA:APPLICATION
+  ID="AppTabuada"
+  APPLICATIONNAME="Treino de Tabuada"
+  BORDER="thin"
+  BORDERSTYLE="normal"
+  CAPTION="yes"
+  MAXIMIZEBUTTON="no"
+  MINIMIZEBUTTON="yes"
+  SHOWINTASKBAR="yes"
+  SINGLEINSTANCE="yes"
+  SYSMENU="yes"
+  WINDOWSTATE="normal"
+  SCROLL="no"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Tema Claro (Padrão) */
+  body {
+    background-color: #f0f4f8;
+    color: #1e293b;
+    padding: 18px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 470px;
+    margin: 0 auto;
+    border: 1px solid #e2e8f0;
+  }
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 20px;
+    color: #0f172a;
+    margin: 0;
+  }
+  .btn-theme {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-theme:hover {
+    background-color: #cbd5e1;
+  }
+  .config-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .config-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .config-bar label {
+    font-weight: 600;
+    color: #475569;
+  }
+  select {
+    padding: 5px 7px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 13px;
+    color: #1e293b;
+    cursor: pointer;
+  }
+  .scoreboard {
+    display: flex;
+    justify-content: space-around;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 9px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .score-item span {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .score-item strong {
+    font-size: 18px;
+    color: #1d4ed8;
+  }
+  .score-item.erros strong {
+    color: #dc2626;
+  }
+  .score-item.sequencia strong {
+    color: #059669;
+  }
+  .question-box {
+    text-align: center;
+    padding: 16px 10px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 2px dashed #cbd5e1;
+    margin-bottom: 12px;
+  }
+  .equation {
+    font-size: 40px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  input[type="text"] {
+    width: 115px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    padding: 7px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  input[type="text"]:focus {
+    border-color: #2563eb;
+  }
+  .btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+  .feedback {
+    height: 24px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 24px;
+  }
+  .feedback.ok {
+    color: #059669;
+  }
+  .feedback.err {
+    color: #dc2626;
+  }
+  .history-section {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .history-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #991b1b;
+    text-transform: uppercase;
+  }
+  .btn-review {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-review:hover {
+    background-color: #b91c1c;
+  }
+  .btn-review:disabled {
+    background-color: #fca5a5;
+    cursor: default;
+  }
+  .history-list {
+    max-height: 115px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #fee2e2;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .history-empty {
+    color: #94a3b8;
+    text-align: center;
+    padding: 14px 0;
+    font-size: 12px;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 4px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .history-item:last-child {
+    border-bottom: none;
+  }
+  .hist-eq {
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .hist-meta {
+    font-size: 11px;
+    color: #64748b;
+  }
+  .hist-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  .footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .btn-secondary {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background-color: #cbd5e1;
+  }
+  .save-status {
+    font-size: 11px;
+    color: #059669;
+    font-weight: 600;
+  }
+  .save-status.warn {
+    color: #d97706;
+  }
+
+  /* Tema Escuro (Windows Dark Mode) */
+  body.dark-theme {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+  body.dark-theme .container {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+  body.dark-theme h1 {
+    color: #f8fafc;
+  }
+  body.dark-theme .btn-theme {
+    background-color: #334155;
+    color: #f1f5f9;
+    border-color: #475569;
+  }
+  body.dark-theme .btn-theme:hover {
+    background-color: #475569;
+  }
+  body.dark-theme .config-bar {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  body.dark-theme .config-bar label {
+    color: #94a3b8;
+  }
+  body.dark-theme select {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+  }
+  body.dark-theme .scoreboard {
+    background: #172554;
+    border-color: #1e3a8a;
+  }
+  body.dark-theme .score-item span {
+    color: #93c5fd;
+  }
+  body.dark-theme .score-item strong {
+    color: #60a5fa;
+  }
+  body.dark-theme .score-item.erros strong {
+    color: #f87171;
+  }
+  body.dark-theme .score-item.sequencia strong {
+    color: #34d399;
+  }
+  body.dark-theme .question-box {
+    background: #0f172a;
+    border-color: #475569;
+  }
+  body.dark-theme .equation {
+    color: #f8fafc;
+  }
+  body.dark-theme input[type="text"] {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+  }
+  body.dark-theme input[type="text"]:focus {
+    border-color: #3b82f6;
+  }
+  body.dark-theme .btn-primary {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+  body.dark-theme .btn-primary:hover {
+    background-color: #2563eb;
+  }
+  body.dark-theme .feedback.ok {
+    color: #34d399;
+  }
+  body.dark-theme .feedback.err {
+    color: #f87171;
+  }
+  body.dark-theme .history-section {
+    background: #2b1419;
+    border-color: #7f1d1d;
+  }
+  body.dark-theme .history-title {
+    color: #fca5a5;
+  }
+  body.dark-theme .btn-review {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+  body.dark-theme .btn-review:hover {
+    background-color: #ef4444;
+  }
+  body.dark-theme .btn-review:disabled {
+    background-color: #7f1d1d;
+    color: #fca5a5;
+  }
+  body.dark-theme .history-list {
+    background: #1e293b;
+    border-color: #7f1d1d;
+  }
+  body.dark-theme .history-empty {
+    color: #94a3b8;
+  }
+  body.dark-theme .history-item {
+    border-bottom-color: #334155;
+  }
+  body.dark-theme .hist-eq {
+    color: #f1f5f9;
+  }
+  body.dark-theme .hist-meta {
+    color: #94a3b8;
+  }
+  body.dark-theme .hist-badge {
+    background: #7f1d1d;
+    color: #fecaca;
+  }
+  body.dark-theme .footer-actions {
+    border-top-color: #334155;
+  }
+  body.dark-theme .btn-secondary {
+    background-color: #334155;
+    color: #e2e8f0;
+  }
+  body.dark-theme .btn-secondary:hover {
+    background-color: #475569;
+  }
+  body.dark-theme .save-status {
+    color: #34d399;
+  }
+  body.dark-theme .save-status.warn {
+    color: #fbbf24;
+  }
+</style>
+<script>
+  window.resizeTo(525, 675);
+
+  var num1 = 2;
+  var num2 = 2;
+  var opAtual = "x";
+  var acertos = 0;
+  var erros = 0;
+  var sequencia = 0;
+  var bloqueado = false;
+  var historicoErros = {};
+  var temaEscuroAtivo = false;
+
+  function atualizarVisualTema() {
+    var btnTema = document.getElementById("btnAlternarTema");
+    if (temaEscuroAtivo) {
+      document.body.className = "dark-theme";
+      if (btnTema) btnTema.innerText = "☀ Claro";
+    } else {
+      document.body.className = "";
+      if (btnTema) btnTema.innerText = "🌙 Escuro";
+    }
+  }
+
+  function aplicarTemaDoSistema() {
+    temaEscuroAtivo = false;
+    try {
+      var shell = new ActiveXObject("WScript.Shell");
+      // 0 = Tema Escuro no Windows 10/11, 1 = Tema Claro
+      var valorTema = shell.RegRead("HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\AppsUseLightTheme");
+      if (valorTema === 0) {
+        temaEscuroAtivo = true;
+      }
+    } catch (e) {
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        temaEscuroAtivo = true;
+      }
+    }
+    atualizarVisualTema();
+  }
+
+  function alternarTemaManual() {
+    temaEscuroAtivo = !temaEscuroAtivo;
+    atualizarVisualTema();
+    document.getElementById("resposta").focus();
+  }
+
+  function obterSimbolo(op) {
+    if (op === "+") return "+";
+    if (op === "-") return "−";
+    if (op === "/") return "÷";
+    return "×";
+  }
+
+  function calcularResultado(a, b, op) {
+    if (op === "+") return a + b;
+    if (op === "-") return a - b;
+    if (op === "/") return Math.floor(a / b);
+    return a * b;
+  }
+
+  function obterCaminhoArquivo() {
+    try {
+      var fso = new ActiveXObject("Scripting.FileSystemObject");
+      var href = window.location.href;
+      if (href.indexOf("file:///") === 0) {
+        href = decodeURIComponent(href.substring(8)).replace(/\//g, "\\");
+      }
+      var pasta = fso.GetParentFolderName(href);
+      if (!pasta) {
+        var shell = new ActiveXObject("WScript.Shell");
+        pasta = shell.CurrentDirectory;
+      }
+      return fso.BuildPath(pasta, "historico_tabuada.json");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function salvarDadosNoArquivo() {
+    var caminho = obterCaminhoArquivo();
+    var statusEl = document.getElementById("statusArquivo");
+    if (!caminho) {
+      statusEl.className = "save-status warn";
+      statusEl.innerText = "Aviso: não foi possível acessar o disco";
+      return;
+    }
+
+    try {
+      var fso = new ActiveXObject("Scripting.FileSystemObject");
+      var dados = {
+        acertos: acertos,
+        erros: erros,
+        sequencia: sequencia,
+        historicoErros: historicoErros
+      };
+      var jsonStr = serializarJSON(dados);
+      var arquivo = fso.CreateTextFile(caminho, true, true);
+      arquivo.Write(jsonStr);
+      arquivo.Close();
+
+      statusEl.className = "save-status";
+      statusEl.innerText = "Salvo em: historico_tabuada.json";
+    } catch (e) {
+      statusEl.className = "save-status warn";
+      statusEl.innerText = "Erro ao salvar arquivo local";
+    }
+  }
+
+  function carregarDadosDoArquivo() {
+    var caminho = obterCaminhoArquivo();
+    var statusEl = document.getElementById("statusArquivo");
+    if (!caminho) return;
+
+    try {
+      var fso = new ActiveXObject("Scripting.FileSystemObject");
+      if (fso.FileExists(caminho)) {
+        var arquivo = fso.OpenTextFile(caminho, 1, false, -1);
+        var conteudo = arquivo.ReadAll();
+        arquivo.Close();
+
+        if (conteudo && conteudo.length > 0) {
+          var dados = parseJSONSeguro(conteudo);
+          if (dados) {
+            acertos = dados.acertos || 0;
+            erros = dados.erros || 0;
+            sequencia = dados.sequencia || 0;
+            historicoErros = dados.historicoErros || {};
+            for (var k in historicoErros) {
+              if (historicoErros.hasOwnProperty(k) && !historicoErros[k].op) {
+                historicoErros[k].op = "x";
+              }
+            }
+            statusEl.className = "save-status";
+            statusEl.innerText = "Histórico carregado do computador";
+            return;
+          }
+        }
+      }
+      statusEl.className = "save-status";
+      statusEl.innerText = "Salvamento automático ativo";
+    } catch (e) {
+      statusEl.className = "save-status warn";
+      statusEl.innerText = "Novo histórico iniciado";
+    }
+  }
+
+  function serializarJSON(obj) {
+    if (typeof JSON !== "undefined" && JSON.stringify) {
+      return JSON.stringify(obj, null, 2);
+    }
+    var arr = [];
+    for (var k in obj.historicoErros) {
+      if (obj.historicoErros.hasOwnProperty(k)) {
+        var it = obj.historicoErros[k];
+        var opVal = it.op || "x";
+        arr.push('"' + k + '":{"a":' + it.a + ',"b":' + it.b + ',"op":"' + opVal + '","qtd":' + it.qtd + ',"ultimoErro":' + it.ultimoErro + '}');
+      }
+    }
+    return '{"acertos":' + obj.acertos + ',"erros":' + obj.erros + ',"sequencia":' + obj.sequencia + ',"historicoErros":{' + arr.join(",") + '}}';
+  }
+
+  function parseJSONSeguro(str) {
+    try {
+      if (typeof JSON !== "undefined" && JSON.parse) {
+        return JSON.parse(str);
+      }
+      return eval("(" + str + ")");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function iniciar() {
+    aplicarTemaDoSistema();
+    carregarDadosDoArquivo();
+    atualizarPlacar();
+    renderizarHistorico();
+    aoMudarOperacao(false);
+    document.getElementById("resposta").focus();
+  }
+
+  function aoMudarOperacao(gerar) {
+    var opSel = document.getElementById("operacao").value;
+    var titulo = document.getElementById("tituloApp");
+    var optTodas = document.getElementById("optTodas");
+
+    if (opSel === "x") {
+      titulo.innerText = "Treino de Tabuada (×)";
+      optTodas.innerText = "Todas (2 a 10)";
+    } else if (opSel === "/") {
+      titulo.innerText = "Treino de Tabuada (÷)";
+      optTodas.innerText = "Todas (2 a 10)";
+    } else if (opSel === "+") {
+      titulo.innerText = "Treino de Tabuada (+)";
+      optTodas.innerText = "Todas (1 a 10)";
+    } else if (opSel === "-") {
+      titulo.innerText = "Treino de Tabuada (−)";
+      optTodas.innerText = "Todas (1 a 10)";
+    } else {
+      titulo.innerText = "Treino de Tabuada (Misto)";
+      optTodas.innerText = "Todas (1 a 10)";
+    }
+
+    if (gerar !== false) {
+      gerarConta();
+    }
+  }
+
+  function obterChavesErrosOrdenadas() {
+    var chaves = [];
+    for (var k in historicoErros) {
+      if (historicoErros.hasOwnProperty(k)) {
+        chaves.push(k);
+      }
+    }
+    chaves.sort(function(a, b) {
+      return historicoErros[b].qtd - historicoErros[a].qtd;
+    });
+    return chaves;
+  }
+
+  function gerarConta() {
+    bloqueado = false;
+    var selectModo = document.getElementById("modoTabuada");
+    var modo = selectModo.value;
+    var opSel = document.getElementById("operacao").value;
+
+    if (modo === "revisao") {
+      var chaves = obterChavesErrosOrdenadas();
+      if (chaves.length === 0) {
+        selectModo.value = "todas";
+        modo = "todas";
+      } else {
+        var topChaves = chaves.slice(0, Math.min(5, chaves.length));
+        var escolhida = topChaves[Math.floor(Math.random() * topChaves.length)];
+        var item = historicoErros[escolhida];
+        num1 = item.a;
+        num2 = item.b;
+        opAtual = item.op || "x";
+      }
+    }
+
+    if (modo !== "revisao") {
+      if (opSel === "misto") {
+        var ops = ["x", "/", "+", "-"];
+        opAtual = ops[Math.floor(Math.random() * ops.length)];
+      } else {
+        opAtual = opSel;
+      }
+
+      var base;
+      if (modo === "todas") {
+        if (opAtual === "x" || opAtual === "/") {
+          base = Math.floor(Math.random() * 9) + 2;
+        } else {
+          base = Math.floor(Math.random() * 10) + 1;
+        }
+      } else {
+        base = parseInt(modo, 10);
+      }
+
+      var fator = Math.floor(Math.random() * 10) + 1;
+
+      if (opAtual === "x") {
+        num1 = base;
+        num2 = fator;
+      } else if (opAtual === "/") {
+        num2 = base;
+        num1 = base * fator;
+      } else if (opAtual === "+") {
+        num1 = base;
+        num2 = fator;
+      } else if (opAtual === "-") {
+        num2 = base;
+        num1 = base + fator;
+      }
+    }
+
+    document.getElementById("conta").innerText = num1 + " " + obterSimbolo(opAtual) + " " + num2 + " = ?";
+    var input = document.getElementById("resposta");
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+  }
+
+  function registrarErro(a, b, op, digitado) {
+    var chave = a + op + b;
+    if (!historicoErros[chave]) {
+      historicoErros[chave] = {
+        a: a,
+        b: b,
+        op: op,
+        qtd: 0,
+        ultimoErro: digitado
+      };
+    }
+    historicoErros[chave].qtd += 1;
+    historicoErros[chave].ultimoErro = digitado;
+    renderizarHistorico();
+  }
+
+  function renderizarHistorico() {
+    var listaEl = document.getElementById("listaHistorico");
+    var btnRevisar = document.getElementById("btnRevisarErros");
+    var optRevisao = document.getElementById("optRevisao");
+    var chaves = obterChavesErrosOrdenadas();
+
+    if (chaves.length === 0) {
+      listaEl.innerHTML = '<div class="history-empty">Nenhum erro registrado ainda. Continue assim!</div>';
+      btnRevisar.disabled = true;
+      optRevisao.disabled = true;
+      return;
+    }
+
+    btnRevisar.disabled = false;
+    optRevisao.disabled = false;
+
+    var html = "";
+    for (var i = 0; i < chaves.length; i++) {
+      var item = historicoErros[chaves[i]];
+      var opItem = item.op || "x";
+      var correto = calcularResultado(item.a, item.b, opItem);
+      var textoVezes = item.qtd === 1 ? "1 erro" : item.qtd + " erros";
+      html += '<div class="history-item">' +
+                '<div>' +
+                  '<span class="hist-eq">' + item.a + ' ' + obterSimbolo(opItem) + ' ' + item.b + ' = ' + correto + '</span> ' +
+                  '<span class="hist-meta">(você colocou ' + item.ultimoErro + ')</span>' +
+                '</div>' +
+                '<span class="hist-badge">' + textoVezes + '</span>' +
+              '</div>';
+    }
+    listaEl.innerHTML = html;
+  }
+
+  function ativarModoRevisao() {
+    var chaves = obterChavesErrosOrdenadas();
+    if (chaves.length === 0) return;
+    document.getElementById("modoTabuada").value = "revisao";
+    gerarConta();
+  }
+
+  function verificar() {
+    if (bloqueado) return;
+    var input = document.getElementById("resposta");
+    var valorStr = input.value.replace(/\s+/g, "");
+    if (valorStr === "" || isNaN(valorStr)) {
+      input.focus();
+      return;
+    }
+
+    var respUsuario = parseInt(valorStr, 10);
+    var correto = calcularResultado(num1, num2, opAtual);
+    var fb = document.getElementById("feedback");
+    var simb = obterSimbolo(opAtual);
+
+    if (respUsuario === correto) {
+      acertos++;
+      sequencia++;
+      fb.className = "feedback ok";
+      fb.innerText = "Correto! " + num1 + " " + simb + " " + num2 + " = " + correto;
+      atualizarPlacar();
+      salvarDadosNoArquivo();
+      bloqueado = true;
+      setTimeout(function() {
+        fb.innerText = "";
+        gerarConta();
+      }, 650);
+    } else {
+      erros++;
+      sequencia = 0;
+      registrarErro(num1, num2, opAtual, respUsuario);
+      fb.className = "feedback err";
+      fb.innerText = "Ops! " + num1 + " " + simb + " " + num2 + " é " + correto + " (você digitou " + respUsuario + ")";
+      atualizarPlacar();
+      salvarDadosNoArquivo();
+      bloqueado = true;
+      setTimeout(function() {
+        fb.innerText = "";
+        gerarConta();
+      }, 1500);
+    }
+  }
+
+  function atualizarPlacar() {
+    document.getElementById("acertos").innerText = acertos;
+    document.getElementById("erros").innerText = erros;
+    document.getElementById("sequencia").innerText = sequencia;
+  }
+
+  function zerarPlacar() {
+    if (!confirm("Deseja realmente apagar todo o placar e o histórico salvo no computador?")) {
+      return;
+    }
+    acertos = 0;
+    erros = 0;
+    sequencia = 0;
+    historicoErros = {};
+    atualizarPlacar();
+    renderizarHistorico();
+    salvarDadosNoArquivo();
+    document.getElementById("feedback").innerText = "";
+    if (document.getElementById("modoTabuada").value === "revisao") {
+      document.getElementById("modoTabuada").value = "todas";
+    }
+    gerarConta();
+  }
+
+  function aoPressionarTecla(e) {
+    var tecla = e.keyCode || e.which;
+    if (tecla === 13) {
+      verificar();
+    }
+  }
+</script>
+</head>
+<body onload="iniciar()">
+  <div class="container">
+    <div class="header-bar">
+      <h1 id="tituloApp">Treino de Tabuada (×)</h1>
+      <button type="button" class="btn-theme" id="btnAlternarTema" onclick="alternarTemaManual()">🌙 Escuro</button>
+    </div>
+
+    <div class="config-bar">
+      <div class="config-group">
+        <label for="operacao">Operação:</label>
+        <select id="operacao" onchange="aoMudarOperacao(true)">
+          <option value="x" selected>Multiplicação (×)</option>
+          <option value="/">Divisão (÷)</option>
+          <option value="+">Soma (+)</option>
+          <option value="-">Subtração (−)</option>
+          <option value="misto">Todas misturadas</option>
+        </select>
+      </div>
+
+      <div class="config-group">
+        <label for="modoTabuada">Nível:</label>
+        <select id="modoTabuada" onchange="gerarConta()">
+          <option value="todas" id="optTodas" selected>Todas (2 a 10)</option>
+          <option value="revisao" id="optRevisao" disabled>Revisar erros</option>
+          <option value="1">Do 1</option>
+          <option value="2">Do 2</option>
+          <option value="3">Do 3</option>
+          <option value="4">Do 4</option>
+          <option value="5">Do 5</option>
+          <option value="6">Do 6</option>
+          <option value="7">Do 7</option>
+          <option value="8">Do 8</option>
+          <option value="9">Do 9</option>
+          <option value="10">Do 10</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-item">
+        <span>Acertos</span>
+        <strong id="acertos">0</strong>
+      </div>
+      <div class="score-item erros">
+        <span>Erros</span>
+        <strong id="erros">0</strong>
+      </div>
+      <div class="score-item sequencia">
+        <span>Sequência</span>
+        <strong id="sequencia">0</strong>
+      </div>
+    </div>
+
+    <div class="question-box">
+      <div class="equation" id="conta">2 × 2 = ?</div>
+      <div class="input-group">
+        <input type="text" id="resposta" maxlength="4" onkeypress="aoPressionarTecla(event)" autocomplete="off" />
+        <button type="button" class="btn-primary" onclick="verificar()">Responder</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="history-section">
+      <div class="history-header">
+        <span class="history-title">Histórico de erros (mais erradas)</span>
+        <button type="button" class="btn-review" id="btnRevisarErros" onclick="ativarModoRevisao()" disabled>Treinar só erros</button>
+      </div>
+      <div class="history-list" id="listaHistorico"></div>
+    </div>
+
+    <div class="footer-actions">
+      <span class="save-status" id="statusArquivo">Salvamento automático ativo</span>
+      <button type="button" class="btn-secondary" onclick="zerarPlacar()">Zerar tudo</button>
+    </div>
+  </div>
+</body>
+</html>
